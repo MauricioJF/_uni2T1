@@ -53,7 +53,7 @@ namespace _uni2T1
             }
         }
 
-
+       
         private bool ValidarCampos()
         {
             if (string.IsNullOrWhiteSpace(txtId.Text) ||
@@ -67,7 +67,7 @@ namespace _uni2T1
             return true;
         }
 
-
+       
         private void button1_Click(object sender, EventArgs e)
         {
             if (!ValidarCampos()) return;
@@ -138,8 +138,8 @@ namespace _uni2T1
             using (FileStream fs = new FileStream(archivoBinario, FileMode.Create, FileAccess.Write))
             using (BinaryWriter writer = new BinaryWriter(fs))
             {
-                writer.Write(listaProductos.Count);
-                foreach (var p in listaProductos)
+                writer.Write(listaProductos.Count); 
+                    foreach (var p in listaProductos)
                 {
                     writer.Write(p.Id);
                     writer.Write(p.Nombre);
@@ -158,12 +158,12 @@ namespace _uni2T1
                 string json = JsonSerializer.Serialize(listaProductos, new JsonSerializerOptions { WriteIndented = true });
                 byte[] info = Encoding.UTF8.GetBytes(json);
                 ms.Write(info, 0, info.Length);
-                ms.Position = 0;
+                ms.Position = 0; 
 
                 using (StreamReader reader = new StreamReader(ms))
                 {
                     
-                    rtbVistsaPrevia.Text = reader.ReadToEnd();
+                    rtbVistsaPrevia.Text = reader.ReadToEnd(); 
                 }
             }
         }
